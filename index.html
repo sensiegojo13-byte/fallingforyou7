@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fallingforyou ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        ellipse at 50% 30%,
+        #29202b 0%,
+        #100e14 55%,
+        #050505 100%
+    );
+    color: white;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.top {
+    position: absolute;
+    top: 35px;
+}
+
+.top h1 {
+    font-size: 25px;
+    letter-spacing: 5px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.artist {
+    font: 11px Arial;
+    letter-spacing: 4px;
+    color: #c5a7b8;
+}
+
+.lyric-window {
+    height: 330px;
+    width: 100%;
+    max-width: 650px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 45px;
+    mask-image: linear-gradient(
+        transparent,
+        black 25%,
+        black 75%,
+        transparent
+    );
+}
+
+.lyrics {
+    position: absolute;
+    width: 100%;
+    top: 125px;
+    transition: transform .45s ease;
+}
+
+.line {
+    min-height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    font-size: 19px;
+    color: #716875;
+    opacity: .45;
+    transition: all .4s ease;
+}
+
+.line.active {
+    color: white;
+    opacity: 1;
+    font-size: 25px;
+    text-shadow: 0 0 18px #e9b4d4;
+}
+
+.controls {
+    position: absolute;
+    bottom: 55px;
+    width: 85%;
+    max-width: 450px;
+}
+
+button {
+    border: 1px solid #d8afc4;
+    color: white;
+    background: #ffffff10;
+    border-radius: 30px;
+    padding: 14px 35px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c58da9;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: #d6a4bf;
+    margin-top: 20px;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    color: #b7a7b1;
+    font: 11px Arial;
+}
+
+.note {
+    color: #9b8293;
+    font-size: 12px;
+    margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="top">
+        <h1>fallingforyou ♡</h1>
+        <div class="artist">THE 1975</div>
+    </div>
+
+    <div class="lyric-window">
+        <div class="lyrics" id="lyrics"></div>
+    </div>
+
+    <div class="controls">
+        <button id="play">PLAY ♡</button>
+
+        <input
+            id="progress"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step=".1"
+        >
+
+        <div class="time">
+            <span id="current">0:00</span>
+            <span id="duration">0:00</span>
+        </div>
+
+        <div class="note">a little song for you ♡</div>
+    </div>
+
+</div>
+
+<!-- AUDIO FILE: MUST BE NAMED song.mp3 -->
+<audio id="song" preload="metadata">
+    <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const song = document.getElementById("song");
+const lyricsBox = document.getElementById("lyrics");
+const playButton = document.getElementById("play");
+const progress = document.getElementById("progress");
+
+// Replace these sample lines with your own lyrics
+// and their correct timestamps in seconds.
+const lines = [
+    [0, "Your first lyric line here"],
+    [5, "Your second lyric line here"],
+    [10, "Your third lyric line here"],
+    [15, "Your fourth lyric line here"],
+    [20, "Your fifth lyric line here"]
+];
+
+// Create lyric elements
+lines.forEach(([time, text]) => {
+    const line = document.createElement("div");
+    line.className = "line";
+    line.textContent = text;
+    lyricsBox.appendChild(line);
+});
+
+const elements = [...document.querySelectorAll(".line")];
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
+
+    return min + ":" + String(sec).padStart(2, "0");
+}
+
+function updateLyrics() {
+    const time = song.currentTime;
+    let active = -1;
+
+    lines.forEach(([start], index) => {
+        if (time >= start) active = index;
+    });
+
+    elements.forEach((el, index) => {
+        el.classList.toggle("active", index === active);
+    });
+
+    if (active >= 0) {
+        const move = active * 65;
+        lyricsBox.style.transform = `translateY(-${move}px)`;
+    }
+}
+
+// Update lyrics and progress while playing
+song.addEventListener("timeupdate", () => {
+    updateLyrics();
+
+    if (song.duration) {
+        progress.value =
+            song.currentTime / song.duration * 100;
+
+        document.getElementById("current").textContent =
+            formatTime(song.currentTime);
+    }
+});
+
+// Display song duration
+song.addEventListener("loadedmetadata", () => {
+    document.getElementById("duration").textContent =
+        formatTime(song.duration);
+});
+
+// Play and pause button
+playButton.addEventListener("click", async () => {
+    if (song.paused) {
+        try {
+            await song.play();
+            playButton.textContent = "PAUSE ♡";
+        } catch (error) {
+            alert(
+                "The song couldn't play. Check that song.mp3 is uploaded beside index.html."
+            );
+            console.error("Audio playback error:", error);
+        }
+    } else {
+        song.pause();
+    }
+});
+
+song.addEventListener("play", () => {
+    playButton.textContent = "PAUSE ♡";
+});
+
+song.addEventListener("pause", () => {
+    playButton.textContent = "PLAY ♡";
+});
+
+song.addEventListener("ended", () => {
+    playButton.textContent = "PLAY ♡";
+});
+
+// Allow users to move through the song
+progress.addEventListener("input", () => {
+    if (song.duration) {
+        song.currentTime =
+            progress.value / 100 * song.duration;
+
+        updateLyrics();
+    }
+});
+
+// Show loading errors
+song.addEventListener("error", () => {
+    console.error(
+        "Could not load song.mp3. Check the filename and repository."
+    );
+});
+</script>
+
+</body>
+</html>
