@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fallingforyou ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fallingforyou — The 1975</title>
 
 <style>
 * {
@@ -13,57 +13,47 @@
 
 body {
     margin: 0;
-    background: radial-gradient(
-        ellipse at 50% 30%,
-        #29202b 0%,
-        #100e14 55%,
-        #050505 100%
-    );
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #292929, #111 60%, #050505);
     color: white;
     font-family: Georgia, serif;
-    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
 }
 
-.page {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
+.container {
+    width: 90%;
+    max-width: 700px;
     text-align: center;
 }
 
-.top {
-    position: absolute;
-    top: 35px;
-}
-
-.top h1 {
-    font-size: 25px;
-    letter-spacing: 5px;
+h1 {
+    font-size: 36px;
     font-weight: normal;
-    margin-bottom: 8px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
 }
 
 .artist {
-    font: 11px Arial;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #999;
     letter-spacing: 4px;
-    color: #c5a7b8;
+    margin-bottom: 55px;
 }
 
-.lyric-window {
-    height: 330px;
-    width: 100%;
-    max-width: 650px;
+.lyrics-window {
+    height: 260px;
     overflow: hidden;
     position: relative;
-    margin-top: 45px;
+    margin-bottom: 35px;
     mask-image: linear-gradient(
+        to bottom,
         transparent,
-        black 25%,
-        black 75%,
+        black 20%,
+        black 80%,
         transparent
     );
 }
@@ -71,229 +61,308 @@ body {
 .lyrics {
     position: absolute;
     width: 100%;
-    top: 125px;
-    transition: transform .45s ease;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    transition: transform 0.55s ease;
 }
 
 .line {
     min-height: 65px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     padding: 10px;
-    font-size: 19px;
-    color: #716875;
-    opacity: .45;
-    transition: all .4s ease;
+    color: #777;
+    opacity: 0.35;
+    font-size: 20px;
+    transition: all 0.45s ease;
 }
 
 .line.active {
     color: white;
     opacity: 1;
     font-size: 25px;
-    text-shadow: 0 0 18px #e9b4d4;
+    text-shadow: 0 0 18px rgba(255,255,255,0.3);
 }
 
 .controls {
-    position: absolute;
-    bottom: 55px;
-    width: 85%;
-    max-width: 450px;
+    max-width: 420px;
+    margin: auto;
 }
 
 button {
-    border: 1px solid #d8afc4;
+    background: transparent;
     color: white;
-    background: #ffffff10;
+    border: 1px solid #888;
     border-radius: 30px;
-    padding: 14px 35px;
-    font-size: 14px;
-    letter-spacing: 2px;
+    padding: 12px 35px;
     cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 3px;
+    transition: 0.3s;
 }
 
 button:hover {
-    background: #c58da9;
+    background: white;
+    color: black;
 }
 
-input[type=range] {
-    width: 100%;
-    accent-color: #d6a4bf;
-    margin-top: 20px;
-}
-
-.time {
+.progress-container {
     display: flex;
-    justify-content: space-between;
-    color: #b7a7b1;
-    font: 11px Arial;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    color: #aaa;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
 }
 
-.note {
-    color: #9b8293;
-    font-size: 12px;
-    margin-top: 18px;
+input[type="range"] {
+    flex: 1;
+    accent-color: white;
+    cursor: pointer;
+}
+
+.footer {
+    margin-top: 50px;
+    color: #555;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 500px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .line {
+        font-size: 17px;
+    }
+
+    .line.active {
+        font-size: 21px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="page">
+<div class="container">
 
-    <div class="top">
-        <h1>fallingforyou ♡</h1>
-        <div class="artist">THE 1975</div>
-    </div>
+    <h1>fallingforyou</h1>
+    <div class="artist">THE 1975</div>
 
-    <div class="lyric-window">
+    <div class="lyrics-window" id="lyricsWindow">
         <div class="lyrics" id="lyrics"></div>
     </div>
 
     <div class="controls">
-        <button id="play">PLAY ♡</button>
 
-        <input
-            id="progress"
-            type="range"
-            min="0"
-            max="100"
-            value="0"
-            step=".1"
-        >
+        <button id="playButton">PLAY</button>
 
-        <div class="time">
-            <span id="current">0:00</span>
+        <div class="progress-container">
+            <span id="currentTime">0:00</span>
+
+            <input
+                type="range"
+                id="progress"
+                min="0"
+                max="100"
+                value="0"
+            >
+
             <span id="duration">0:00</span>
         </div>
 
-        <div class="note">a little song for you ♡</div>
     </div>
+
+    <div class="footer">A SONG FOR YOU</div>
 
 </div>
 
-<!-- AUDIO FILE: MUST BE NAMED song.mp3 -->
 <audio id="song" preload="metadata">
     <source src="./song.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-const song = document.getElementById("song");
-const lyricsBox = document.getElementById("lyrics");
-const playButton = document.getElementById("play");
-const progress = document.getElementById("progress");
 
-// Replace these sample lines with your own lyrics
-// and their correct timestamps in seconds.
+// ELEMENTS
+const song = document.getElementById("song");
+const playButton = document.getElementById("playButton");
+const progress = document.getElementById("progress");
+const currentTimeLabel = document.getElementById("currentTime");
+const durationLabel = document.getElementById("duration");
+const lyricsBox = document.getElementById("lyrics");
+
+// FIRST VOCAL STARTS AT 21 SECONDS
+const VOCAL_START = 21;
+
+// LYRICS AND TIMESTAMPS
+// Replace the placeholder text with your own lyrics.
+// Times are measured from the start of the vocals.
+
 const lines = [
-    [0, "Your first lyric line here"],
-    [5, "Your second lyric line here"],
-    [10, "Your third lyric line here"],
-    [15, "Your fourth lyric line here"],
-    [20, "Your fifth lyric line here"]
+    [0, "What time you coming out?"],
+    [4, "We started losing light"],
+    [7, "I'll never make it right"],
+    [10, "If you don't wander off"],
+    [13, "I'm so excited for the night"],
+    [17, "All we need's my bike and your enormous house"],
+    [23, "You said some day we might"],
+    [27, "When I'm closer to your height,"],
+    [31, "Till then we'll knock around and see"],
+    [35, "If you're all I need"],
+    [40, "Don't you see me I"],
+    [43, "I think I'm falling, I'm falling for you"],
+    [49, "And don't you need me I"],
+    [53, "I think I'm falling, I'm falling for you"],
+    [59, "On this night, and in this light"],
+    [64, "I think I'm falling (I think I'm falling), I'm falling for you"],
+    [70, "And maybe you, change your mind"],
+    [77, "(I think I'm falling, I think I'm falling)"],
+    [81, "I'm caught on your coat again"],
+    [85, `You said, "Oh no, it's fine"`],
+    [89, "I read between the lines and touched your leg again (again)"],
+    [94, "I'll take it one day at a time"],
+    [99, "Soon you will be mine, oh, but I want you now (I want you now)"],
+    [104, "When the smoke is in your eyes, you look so alive"],
+    [110, "Do you fancy sitting down with me maybe"],
+    [115, "'Cause you're all I need"],
+    [120, "According to your heart"],
+    [126, "My place is not deliberate"],
+    [132, "Feeling of your arms"],
+    [137, "I don't want to be your friend, I want to kiss your neck"],
+    [142, "Don't you see me I"],
+    [147, "I think I'm falling, I'm falling for you"],
+    [152, "And don't you need me I"],
+    [158, "I think I'm falling, I'm falling for you"],
+    [162, "On this night, and in this light"],
+    [168, "I think I'm falling (I think I'm falling), I'm falling for you"],
+    [172, "And maybe you, change your mind"],
 ];
 
-// Create lyric elements
+// CREATE LYRIC ELEMENTS
 lines.forEach(([time, text]) => {
     const line = document.createElement("div");
+
     line.className = "line";
     line.textContent = text;
+
     lyricsBox.appendChild(line);
 });
 
 const elements = [...document.querySelectorAll(".line")];
 
+// FORMAT TIME
 function formatTime(seconds) {
     if (!Number.isFinite(seconds)) return "0:00";
 
-    const min = Math.floor(seconds / 60);
-    const sec = Math.floor(seconds % 60);
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
 
-    return min + ":" + String(sec).padStart(2, "0");
+    return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
 }
 
-function updateLyrics() {
-    const time = song.currentTime;
-    let active = -1;
-
-    lines.forEach(([start], index) => {
-        if (time >= start) active = index;
-    });
-
-    elements.forEach((el, index) => {
-        el.classList.toggle("active", index === active);
-    });
-
-    if (active >= 0) {
-        const move = active * 65;
-        lyricsBox.style.transform = `translateY(-${move}px)`;
-    }
-}
-
-// Update lyrics and progress while playing
-song.addEventListener("timeupdate", () => {
-    updateLyrics();
-
-    if (song.duration) {
-        progress.value =
-            song.currentTime / song.duration * 100;
-
-        document.getElementById("current").textContent =
-            formatTime(song.currentTime);
-    }
-});
-
-// Display song duration
-song.addEventListener("loadedmetadata", () => {
-    document.getElementById("duration").textContent =
-        formatTime(song.duration);
-});
-
-// Play and pause button
+// PLAY AND PAUSE
 playButton.addEventListener("click", async () => {
-    if (song.paused) {
-        try {
+    try {
+        if (song.paused) {
             await song.play();
-            playButton.textContent = "PAUSE ♡";
-        } catch (error) {
-            alert(
-                "The song couldn't play. Check that song.mp3 is uploaded beside index.html."
-            );
-            console.error("Audio playback error:", error);
+        } else {
+            song.pause();
         }
-    } else {
-        song.pause();
+    } catch (error) {
+        alert("Couldn't play audio. Make sure song.mp3 is uploaded.");
     }
 });
 
+// UPDATE PLAY BUTTON
 song.addEventListener("play", () => {
-    playButton.textContent = "PAUSE ♡";
+    playButton.textContent = "PAUSE";
 });
 
 song.addEventListener("pause", () => {
-    playButton.textContent = "PLAY ♡";
+    playButton.textContent = "PLAY";
 });
 
-song.addEventListener("ended", () => {
-    playButton.textContent = "PLAY ♡";
+// LOAD SONG DURATION
+song.addEventListener("loadedmetadata", () => {
+    durationLabel.textContent = formatTime(song.duration);
 });
 
-// Allow users to move through the song
+// UPDATE PROGRESS AND LYRICS
+song.addEventListener("timeupdate", () => {
+
+    if (Number.isFinite(song.duration)) {
+        progress.value = (song.currentTime / song.duration) * 100;
+        currentTimeLabel.textContent = formatTime(song.currentTime);
+    }
+
+    updateLyrics();
+});
+
+// SEEK THROUGH SONG
 progress.addEventListener("input", () => {
-    if (song.duration) {
-        song.currentTime =
-            progress.value / 100 * song.duration;
 
+    if (Number.isFinite(song.duration)) {
+        song.currentTime = (progress.value / 100) * song.duration;
         updateLyrics();
     }
+
 });
 
-// Show loading errors
+// SYNCHRONIZE LYRICS
+function updateLyrics() {
+
+    const elapsed = song.currentTime - VOCAL_START;
+
+    let active = -1;
+
+    lines.forEach(([start], index) => {
+        if (elapsed >= start) {
+            active = index;
+        }
+    });
+
+    elements.forEach((element, index) => {
+        element.classList.toggle("active", index === active);
+    });
+
+    if (active >= 0) {
+
+        const offset = active * 65;
+
+        lyricsBox.style.transform =
+            `translateY(calc(-50% - ${offset}px))`;
+
+    } else {
+
+        lyricsBox.style.transform = "translateY(-50%)";
+
+    }
+}
+
+// RESET WHEN SONG ENDS
+song.addEventListener("ended", () => {
+
+    playButton.textContent = "PLAY";
+    progress.value = 0;
+
+    song.currentTime = 0;
+    updateLyrics();
+
+});
+
+// AUDIO ERROR
 song.addEventListener("error", () => {
     console.error(
-        "Could not load song.mp3. Check the filename and repository."
+        "Audio could not load. Check that song.mp3 is in the same folder as index.html."
     );
 });
+
 </script>
 
 </body>
